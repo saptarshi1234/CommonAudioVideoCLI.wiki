@@ -52,12 +52,14 @@ $ python3 cli/main.py [--flags]
 | seek  | seeks to the given time in the playback
 
 Socket events, both sent and received follow the same structure as shown above and additionally, each event has the following information along with the event type :--
-- epoch time -- the time in millliseconds when the command is being issued 
+- epoch time -- the time in milliseconds when the command is being issued 
 - position -- the position of the video/audio playback
 
-## Built With
 
-- [NodeJS](https://nodejs.org/en/) - Build the server
+**Note:** The server has to create a room when 'connect' message is sent from the CLI, and return in response, the room URL. Any further messages from this socket should be considered as being emitted by the host of that room.
+
+## Built With
+- Python
 - [ArgParser](https://pypi.org/project/argparse/) - create the command line interface 
 - [ffmpeg](https://pypi.org/project/ffmpeg-python/) - extract audio from vidoe file
 - [subprocess](https://docs.python.org/3/library/subprocess.html) - issue bash commands from python and read VLC logs to catch play/pause events.
